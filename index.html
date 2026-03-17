@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Oliva Premium</title>
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+  color:#fff;
+}
+
+.container {
+  text-align:center;
+  animation: fadeIn 2s ease;
+}
+
+#saudacao {
+  font-size:30px;
+  color:#d4af37;
+  margin-bottom:10px;
+}
+
+#clock {
+  font-size:90px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+#data {
+  font-size:26px;
+  margin-top:10px;
+  color:#ccc;
+}
+
+.logo {
+  margin-top:25px;
+  font-size:34px;
+  color:#d4af37;
+  letter-spacing:4px;
+}
+
+.extra {
+  margin-top:10px;
+  font-size:18px;
+  color:#aaa;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <div id="saudacao"></div>
+  <div id="clock"></div>
+  <div id="data"></div>
+  <div class="logo">🍝 OLIVA</div>
+  <div class="extra" id="extraMsg"></div>
+</div>
+
+<script>
+
+const mensagens = [
+"🍽️ Prato do dia disponível!",
+"😋 Comida fresquinha te esperando",
+"🔥 Sabor que conquista!",
+"🥗 Qualidade e tradição no Oliva",
+"🍝 Experimente hoje!"
+];
+
+function updateClock(){
+  const now = new Date();
+
+  const hora = now.getHours();
+
+  let saudacao = "Bem-vindo ao Oliva";
+  if (hora < 12) saudacao = "☀️ Bom dia!";
+  else if (hora < 18) saudacao = "🌤️ Boa tarde!";
+  else saudacao = "🌙 Boa noite!";
+
+  document.getElementById("saudacao").innerHTML = saudacao;
+
+  document.getElementById("clock").innerHTML =
+    now.toLocaleTimeString('pt-BR');
+
+  document.getElementById("data").innerHTML =
+    now.toLocaleDateString('pt-BR', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long'
+    });
+}
+
+// troca mensagem a cada 5s
+function updateMensagem(){
+  const msg = mensagens[Math.floor(Math.random()*mensagens.length)];
+  document.getElementById("extraMsg").innerHTML = msg;
+}
+
+setInterval(updateClock, 1000);
+setInterval(updateMensagem, 5000);
+
+updateClock();
+updateMensagem();
+
+</script>
+
+</body>
+</html>
